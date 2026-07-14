@@ -1,0 +1,397 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&family=Herr+Von+Muellerhoff&family=Mrs+Saint+Delafield&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-portfolio-bg: #070706;
+  --color-portfolio-cardBg: #12100C;
+  --color-portfolio-accent: #C99A2E;
+  --color-portfolio-highlight: #D3A63A;
+  --color-portfolio-cream: #F2EDE3;
+  --color-portfolio-textMuted: #B8B0A3;
+
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Barlow Condensed", "Oswald", sans-serif;
+  --font-body: "Inter", sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #070706;
+  --bg-soft: #0B0A08;
+  --surface: #12100C;
+  --surface-2: #19150E;
+  --cream: #F2EDE3;
+  --cream-strong: #EDE5D7;
+  --muted: #B8B0A3;
+  --muted-2: #918A7D;
+  --gold: #C99A2E;
+  --gold-soft: #B88729;
+  --line: rgba(201, 154, 46, 0.20);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  width: 100%;
+}
+
+html {
+  overflow-x: hidden;
+  background: var(--bg);
+  scroll-behavior: auto !important;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(201, 151, 50, 0.04), transparent 48rem),
+    linear-gradient(180deg, #080806 0%, #0B0A08 50%, #100E0A 100%);
+  color: var(--cream);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ========================================
+   NEWSPAPER / VINTAGE PRINT STYLING
+   ======================================== */
+
+.portfolio-app {
+  position: relative;
+  min-height: 100vh;
+  overflow: clip;
+  isolation: isolate;
+  background: var(--bg);
+}
+
+.page-shell {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+}
+
+.section-shell {
+  position: relative;
+  z-index: 10;
+  width: min(100%, 86.5rem);
+  margin: 0 auto;
+}
+
+.site-section {
+  position: relative;
+  padding: clamp(4rem, 6vw, 6rem) clamp(1.25rem, 6vw, 6rem);
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Authentic newsprint paper background overlay */
+.cinematic-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.cinematic-base {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.12), transparent 42rem),
+    linear-gradient(135deg, #EAE3D2 0%, #DFD7C4 48%, #EAE3D2 100%);
+}
+
+/* Subtle newspaper background textures */
+.cinematic-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background:
+    radial-gradient(circle at 50% 42%,
+      rgba(255, 255, 255, 0.15) 0%,
+      rgba(27, 26, 24, 0.02) 40%,
+      rgba(27, 26, 24, 0.08) 100%);
+}
+
+.cinematic-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  opacity: 0.045;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'Result='noise'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.1   0 0 0 0 0.1   0 0 0 0 0.1  0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ========================================
+   EDITORIAL TYPOGRAPHY
+   ======================================= */
+.section-number {
+  color: var(--gold);
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.section-heading {
+  margin: 0;
+  color: var(--cream);
+  text-transform: uppercase;
+  font-family: "Barlow Condensed", sans-serif;
+}
+
+.section-heading__main {
+  display: block;
+  font-size: clamp(3rem, 7.4vw, 7rem);
+  font-weight: 900;
+  line-height: 0.85;
+}
+
+.section-heading__script {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--gold);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(2.1rem, 4.5vw, 4.6rem);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1;
+  text-transform: none;
+}
+
+.section-divider {
+  width: 100%;
+  height: 1px;
+  margin: clamp(1.5rem, 3vw, 2rem) 0;
+  background: var(--line);
+}
+
+.lead-copy {
+  color: var(--cream-strong);
+  font-size: clamp(0.95rem, 1.25vw, 1.15rem);
+  font-weight: 700;
+  line-height: 1.5;
+  font-family: "Inter", sans-serif;
+}
+
+.body-copy {
+  color: var(--muted);
+  font-size: clamp(0.85rem, 1vw, 0.95rem);
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.accent-copy {
+  color: var(--gold);
+  font-size: clamp(0.9rem, 1.15vw, 1.05rem);
+  font-weight: 800;
+  line-height: 1.5;
+  font-family: "Barlow Condensed", sans-serif;
+  letter-spacing: 0.05em;
+}
+
+/* ========================================
+   CUSTOM INTERACTION CURSOR
+   ======================================== */
+.cursor-ring {
+  transform: translate(-50%, -50%);
+  transition: width 0.3s cubic-bezier(0.25, 1, 0.5, 1), 
+              height 0.3s cubic-bezier(0.25, 1, 0.5, 1), 
+              border-color 0.3s ease, 
+              background-color 0.3s ease;
+}
+
+.cursor-ring--interactive {
+  width: 4rem !important;
+  height: 4rem !important;
+  border-color: rgba(184, 142, 60, 0.5) !important;
+  background-color: rgba(184, 142, 60, 0.05) !important;
+}
+
+::selection {
+  background: rgba(184, 142, 60, 0.25);
+  color: var(--cream-strong);
+}
+
+/* ========================================
+   ANALOG PRINT REGISTRATION GLITCH
+   ======================================== */
+@keyframes print-registration-glitch {
+  0% {
+    text-shadow: 0px 0 rgba(27, 26, 24, 0);
+    transform: translate(0, 0);
+  }
+  15% {
+    text-shadow: -2px 0.5px #B24C3D, 2px -0.5px #B88E3C;
+    transform: translate(-1px, 0.5px);
+  }
+  40% {
+    text-shadow: 1.5px -0.5px #B24C3D, -1.5px 0.5px #B88E3C;
+    transform: translate(0.5px, -0.5px);
+  }
+  65% {
+    text-shadow: -1px 0.5px #B24C3D, 1px -0.5px #B88E3C;
+    transform: translate(-0.5px, 0);
+  }
+  85% {
+    text-shadow: 0.5px 0 #B24C3D, -0.5px 0 #B88E3C;
+    transform: translate(0.5px, 0.2px);
+  }
+  100% {
+    text-shadow: 0px 0 rgba(27, 26, 24, 0);
+    transform: translate(0, 0);
+  }
+}
+
+.glitch-active {
+  animation: print-registration-glitch 0.24s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.glitch-soft {
+  animation: print-registration-glitch 0.16s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+/* ========================================
+   CINEMATIC LENS GLOW & REFRAC DESIGN
+   ======================================== */
+.lens-glow-atmospheric {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 244, 220, 0.45) 0%, rgba(216, 172, 78, 0.08) 45%, rgba(234, 227, 210, 0) 70%);
+  filter: blur(48px);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.lens-optical-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(184, 142, 60, 0.06);
+  box-shadow: inset 0 0 16px rgba(255, 244, 220, 0.03), 0 0 12px rgba(184, 142, 60, 0.03);
+  pointer-events-none: true;
+  filter: blur(1px);
+  mix-blend-mode: color-dodge;
+  pointer-events: none;
+}
+
+/* ========================================
+   PHYSICAL COLLAGE AND TORN PAPER SHAPES
+   ======================================== */
+.torn-paper-sheet {
+  background-color: var(--surface);
+  box-shadow: 2px 8px 24px rgba(27, 26, 24, 0.08);
+  border: 1px solid rgba(27, 26, 24, 0.08);
+}
+
+.torn-paper-clip-1 {
+  clip-path: polygon(2% 2%, 97% 1%, 99% 95%, 4% 98%, 1% 48%);
+}
+
+.torn-paper-clip-2 {
+  clip-path: polygon(3% 4%, 95% 2%, 98% 96%, 2% 94%);
+}
+
+.torn-paper-clip-img {
+  clip-path: polygon(1% 1%, 99% 2%, 98% 98%, 2% 97%);
+}
+
+/* Paper fiber texture detail overlay */
+.paper-fiber-overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0.025;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.04' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+}
+
+.paper-crease-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 49.5%, rgba(27, 26, 24, 0.03) 49.8%, rgba(255, 255, 255, 0.15) 50%, rgba(27, 26, 24, 0.02) 50.2%, transparent 50.5%);
+  opacity: 0.85;
+}
+
+/* ========================================
+   CINEMATIC CELLULOID FILM STRIP RULES
+   ======================================== */
+.film-strip-track {
+  background-color: #0e0d0b;
+  border-top: 2px solid rgba(201, 154, 46, 0.45);
+  border-bottom: 2px solid rgba(201, 154, 46, 0.45);
+  box-shadow: 
+    0 15px 45px rgba(0, 0, 0, 0.9), 
+    0 0 25px rgba(201, 154, 46, 0.16),
+    inset 0 0 15px rgba(201, 154, 46, 0.12);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 10px 0;
+}
+
+.film-strip-sprockets {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  background-image: repeating-linear-gradient(90deg, #070706 0px, #070706 8px, rgba(201, 154, 46, 0.35) 8px, rgba(201, 154, 46, 0.35) 18px);
+  z-index: 20;
+}
+
+.film-strip-sprockets-top {
+  top: 4px;
+}
+
+.film-strip-sprockets-bottom {
+  bottom: 4px;
+}
+
+.film-frame-image {
+  flex-shrink: 0;
+  margin: 0 6px;
+  background-color: #171510;
+  border: 1px solid rgba(201, 154, 46, 0.25);
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.85);
+}
+
+.film-frame-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: 
+    linear-gradient(180deg, rgba(201, 154, 46, 0.08) 0%, transparent 100%),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 0%, transparent 50%, rgba(0, 0, 0, 0.2) 100%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
